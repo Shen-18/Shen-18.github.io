@@ -4,25 +4,23 @@
   
     
     <entry>
-      <title>test</title>
-      <link href="/2025/12/15/test/"/>
-      <url>/2025/12/15/test/</url>
+      <title>个人简历 · 叶宇燊</title>
+      <link href="/2026/12/01/resume/"/>
+      <url>/2026/12/01/resume/</url>
       
-        <content type="html"><![CDATA[<p>我有一说一，他这个分类页面真的不好看</p>]]></content>
+        <content type="html"><![CDATA[<p>这里是独立排版的在线个人简历入口，集中展示了华南理工大学方程式赛车队（FSAC 电动 &#x2F; 无人驾驶方程式大赛）整车 VCU 与多通道 CAN 架构、线控底盘开发、Simscape–ROS 2–UE5 联合仿真、双后轮电机与扭矩矢量控制，以及全国大学生电子设计竞赛相关项目经历与获奖证书。</p><a class="btn-anzhiyu larger block" href="/resume/"   title="打开完整个人简历"><i class="anzhiyufont anzhiyu-icon-arrow-circle-right"></i><span>打开完整个人简历</span></a><blockquote><p>提示：你也可以随时点击博客顶部导航栏中的「<strong>简历</strong>」直达独立简历页。</p></blockquote>]]></content>
       
       
       <categories>
           
-          <category> 新手上路 </category>
-          
-          <category> 测试 </category>
+          <category> 简历 </category>
           
       </categories>
       
       
         <tags>
             
-            <tag> post </tag>
+            <tag> 简历 </tag>
             
         </tags>
       
@@ -40,10 +38,16 @@
       
       <categories>
           
-          <category> 新手上路 </category>
+          <category> 博客 </category>
           
       </categories>
       
+      
+        <tags>
+            
+            <tag> 博客 </tag>
+            
+        </tags>
       
     </entry>
     

@@ -9810,7 +9810,7 @@ h1.page-title + .tag-cloud-list {
   color: var(--anzhiyu-lighttext);
 }
 #aside-content #card-toc .toc-content .toc-link.active {
-  background: #16dbd5;
+  background: #9febe1;
   color: #fff;
 }
 #aside-content :only-child > .card-widget {

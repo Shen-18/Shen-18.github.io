@@ -1,0 +1,1439 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"><title>叶宇燊 (Yushen Ye) · 个人简历</title><script>(function () {
+  try {
+    var saved = localStorage.getItem('resumeTheme');
+    var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {}
+})();</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet"><style>/* ======================================================================
+   Standalone Resume Page — Claude-inspired Editorial + Split Detail Pane
+   Desktop: Split-pane reader | Mobile: Full-screen sub-page | Print ready
+   ====================================================================== */
+:root {
+  --r-bg: #f4f1ea;
+  --r-panel-bg: #faf8f3;
+  --r-ink: #141413;
+  --r-ink-body: #2c2b28;
+  --r-ink-muted: #6b6963;
+  --r-border: #c7c0b2;
+  --r-border-strong: #2c2b28;
+  --r-subtle-bg: #ebe7dd;
+  --r-code-bg: #ede9df;
+  --r-btn-hover: #e7e3d8;
+  --r-accent: #c96442;
+  --r-grid: rgba(105, 101, 93, 0.085);
+  --font-serif: 'Source Serif 4', 'Noto Serif SC', Georgia, 'Songti SC', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[data-theme="dark"] {
+  --r-bg: #1a1918;
+  --r-panel-bg: #201f1d;
+  --r-ink: #f2f0e8;
+  --r-ink-body: #d6d3cb;
+  --r-ink-muted: #9b988f;
+  --r-border: #3d3b36;
+  --r-border-strong: #d6d3cb;
+  --r-subtle-bg: #252421;
+  --r-code-bg: #161514;
+  --r-btn-hover: #2a2926;
+  --r-accent: #d97757;
+  --r-grid: rgba(255, 255, 255, 0.03);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--r-bg);
+  background-image:
+    linear-gradient(to right, var(--r-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--r-grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-attachment: fixed;
+  color: var(--r-ink-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.resume-page {
+  padding: 52px 24px 84px;
+}
+
+.resume-workspace {
+  max-width: 800px;
+  margin: 0 auto;
+  transition: max-width 0.25s ease;
+}
+
+body.has-detail .resume-workspace {
+  max-width: 1420px;
+  display: grid;
+  grid-template-columns: minmax(420px, 1fr) minmax(440px, 50%);
+  gap: 36px;
+  align-items: start;
+}
+
+.resume-doc {
+  min-width: 0;
+  font-size: 15px;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+
+/* Header */
+.resume-header {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--r-border-strong);
+  margin-bottom: 36px;
+}
+
+.resume-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 16px;
+  flex-wrap: wrap;
+}
+
+.resume-name {
+  margin: 0;
+  font-family: var(--font-serif);
+  color: var(--r-ink);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.resume-name-zh {
+  font-size: 34px;
+  margin-right: 12px;
+}
+
+.resume-name-en {
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--r-ink-muted);
+}
+
+.resume-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resume-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-family: var(--font-sans);
+  color: var(--r-ink-muted);
+  background: transparent;
+  border: 1px solid var(--r-border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  white-space: nowrap;
+}
+
+.resume-tool-btn:hover {
+  color: var(--r-ink);
+  border-color: var(--r-ink-muted);
+  background-color: var(--r-btn-hover);
+}
+
+.resume-tool-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.icon-sun { display: none; }
+.icon-moon { display: inline-block; }
+html[data-theme="dark"] .icon-sun { display: inline-block; }
+html[data-theme="dark"] .icon-moon { display: none; }
+
+.resume-tagline {
+  margin: 12px 0 14px;
+  font-family: var(--font-serif);
+  font-size: 16.5px;
+  color: var(--r-ink);
+  font-weight: 500;
+}
+
+.school-badge {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #ffffff;
+  vertical-align: -3.5px;
+  margin-right: 7px;
+}
+
+.project-badge {
+  display: inline-block;
+  height: 16px;
+  width: auto;
+  border-radius: 2px;
+  vertical-align: -2.5px;
+  margin-right: 8px;
+}
+
+.resume-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--r-ink-muted);
+}
+
+.resume-contacts li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.resume-contacts li:not(:last-child)::after {
+  content: "/";
+  margin: 0 10px;
+  color: var(--r-border);
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.contact-link:hover {
+  color: var(--r-ink);
+  border-bottom-color: var(--r-accent);
+}
+
+.contact-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--r-ink-muted);
+  transition: color 0.18s ease;
+}
+
+.contact-link:hover .contact-icon {
+  color: var(--r-ink);
+}
+
+/* Two-Column Editorial Section Grid */
+.resume-section {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 28px;
+  padding-bottom: 32px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--r-border);
+}
+
+body.has-detail .resume-section {
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 20px;
+}
+
+.resume-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.resume-section-title {
+  margin: 2px 0 0;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--r-ink);
+}
+
+.resume-section-body {
+  min-width: 0;
+}
+
+/* Entry Headers */
+.resume-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+}
+
+.resume-entry-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-width: 0;
+}
+
+.resume-org,
+.resume-proj-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--r-ink);
+}
+
+.resume-proj-title .detail-trigger {
+  margin-left: 10px;
+  vertical-align: 1.5px;
+  font-weight: 400;
+}
+
+.resume-role {
+  font-size: 14px;
+  color: var(--r-ink-muted);
+}
+
+.resume-period {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--r-ink-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Education Meta List */
+.resume-meta-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+}
+
+.resume-meta-list li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.meta-key {
+  color: var(--r-ink-muted);
+  font-weight: 500;
+}
+
+/* Honors */
+.resume-honors {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.resume-honor-item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+}
+
+.honor-date {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--r-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.honor-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.honor-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.honor-badge {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.honor-title {
+  font-family: var(--font-serif);
+  color: var(--r-ink);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.honor-detail {
+  color: var(--r-ink-body);
+  font-size: 14px;
+}
+
+/* Projects & Submodules */
+.resume-project + .resume-project {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px dashed var(--r-border);
+}
+
+.resume-proj-summary {
+  margin: 8px 0 18px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--r-ink-body);
+}
+
+.resume-submodules {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.resume-submodule {
+  padding-left: 14px;
+  border-left: 2px solid var(--r-border);
+  transition: border-color 0.2s ease;
+}
+
+.resume-submodule.is-active {
+  border-left-color: var(--r-accent);
+  border-left-width: 2.5px;
+}
+
+.submodule-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 8px;
+}
+
+.submodule-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--r-ink);
+}
+
+.submodule-bullets {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14.5px;
+}
+
+.submodule-bullets li::marker {
+  color: var(--r-ink-muted);
+}
+
+/* Trigger Pill Beside Submodule Title */
+.detail-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border: 1px solid var(--r-border);
+  border-radius: 999px;
+  background: var(--r-subtle-bg);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--r-ink-muted);
+  cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+  white-space: nowrap;
+}
+
+.detail-trigger:hover,
+.detail-trigger.is-active,
+.resume-submodule.is-active .detail-trigger {
+  color: var(--r-accent);
+  border-color: var(--r-accent);
+  background-color: var(--r-btn-hover);
+}
+
+.detail-trigger svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+
+/* Skills */
+.resume-skills {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14.5px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.skill-row dt {
+  font-weight: 600;
+  color: var(--r-ink);
+}
+
+.skill-row dd {
+  margin: 0;
+  color: var(--r-ink-body);
+}
+
+/* ======================================================================
+   Right Split-Pane (Desktop) / Full-Screen Sub-Page (Mobile)
+   ====================================================================== */
+.detail-pane {
+  display: none;
+  background-color: var(--r-panel-bg);
+  border: 1px solid var(--r-border);
+  border-radius: 12px;
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  min-width: 0;
+}
+
+body.has-detail .detail-pane {
+  display: block;
+}
+
+.detail-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--r-panel-bg);
+  border-bottom: 1px solid var(--r-border);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.detail-crumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--r-ink-muted);
+}
+
+.detail-back-mobile {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--r-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--r-ink);
+  font-size: 13px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.detail-nav-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.detail-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px 9px;
+  border: 1px solid var(--r-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--r-ink-muted);
+  font-size: 12.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.detail-icon-btn:hover:not(:disabled) {
+  color: var(--r-ink);
+  background-color: var(--r-btn-hover);
+  border-color: var(--r-ink-muted);
+}
+
+.detail-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.detail-body {
+  padding: 24px 24px 32px;
+}
+
+.detail-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--r-ink);
+  line-height: 1.35;
+}
+
+.detail-subtitle {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--r-ink-muted);
+}
+
+.detail-story {
+  margin: 0 0 20px;
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--r-ink);
+  padding: 12px 14px;
+  background-color: var(--r-subtle-bg);
+  border-left: 2.5px solid var(--r-accent);
+  border-radius: 0 6px 6px 0;
+}
+
+.detail-block {
+  margin-top: 24px;
+}
+
+.detail-block-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--r-ink);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--r-border);
+}
+
+.detail-highlights {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  line-height: 1.68;
+}
+
+/* Spec Table inside Detail Pane */
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.detail-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--r-border);
+  vertical-align: top;
+}
+
+.detail-table td:first-child {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--r-ink);
+  white-space: nowrap;
+  width: 72px;
+}
+
+.detail-table td:last-child {
+  font-family: var(--font-mono);
+  text-align: right;
+  color: var(--r-ink);
+  white-space: nowrap;
+}
+
+/* Figures */
+.detail-figures {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.detail-figures.is-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 560px) {
+  .detail-figures.is-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-figure {
+  margin: 0;
+  border: 1px solid var(--r-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--r-subtle-bg);
+}
+
+.detail-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+  cursor: zoom-in;
+}
+
+.detail-figure figcaption {
+  padding: 8px 12px;
+  font-size: 12.5px;
+  color: var(--r-ink-muted);
+  border-top: 1px solid var(--r-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoom-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+/* Code Block */
+.detail-code-wrap {
+  border: 1px solid var(--r-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--r-code-bg);
+}
+
+.detail-code-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--r-border);
+  background-color: var(--r-subtle-bg);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--r-ink-muted);
+}
+
+.detail-code-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.detail-code-pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--r-ink);
+  tab-size: 2;
+}
+
+/* Image Lightbox */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15, 14, 13, 0.86);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  cursor: zoom-out;
+}
+
+.lightbox.open {
+  display: flex;
+}
+
+/* Contact Copy Button */
+.contact-copy {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Subtle Claude-style Toast */
+.resume-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 10px);
+  z-index: 120;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background-color: var(--r-ink);
+  color: var(--r-bg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  white-space: nowrap;
+}
+
+.resume-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Custom Editorial Context Menu */
+.ctx-menu {
+  display: none;
+  position: fixed;
+  z-index: 130;
+  min-width: 224px;
+  padding: 6px;
+  border-radius: 10px;
+  background-color: var(--r-panel-bg);
+  border: 1px solid var(--r-border);
+  box-shadow: 0 14px 36px rgba(20, 20, 19, 0.14);
+  font-family: var(--font-sans);
+  user-select: none;
+}
+
+html[data-theme="dark"] .ctx-menu {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.ctx-menu.open {
+  display: block;
+}
+
+.ctx-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--r-ink-body);
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.ctx-item:hover {
+  background-color: var(--r-btn-hover);
+  color: var(--r-ink);
+}
+
+.ctx-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ctx-item svg {
+  width: 14px;
+  height: 14px;
+  color: var(--r-ink-muted);
+  flex-shrink: 0;
+}
+
+.ctx-item:hover svg {
+  color: var(--r-accent);
+}
+
+.ctx-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--r-ink-muted);
+}
+
+.ctx-sep {
+  height: 1px;
+  margin: 5px 6px;
+  background-color: var(--r-border);
+}
+
+.lightbox img {
+  max-width: 96vw;
+  max-height: 84vh;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-cap {
+  color: #ebe9e1;
+  font-size: 13px;
+  text-align: center;
+  max-width: 90vw;
+}
+
+/* Tablet / Mobile Portrait: Detail Pane acts as Full-Screen Sub-Page */
+@media (max-width: 1023px) {
+  body.has-detail {
+    overflow: hidden;
+  }
+
+  body.has-detail .resume-workspace {
+    display: block;
+    max-width: 800px;
+  }
+
+  .detail-pane {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    max-height: 100vh;
+    height: 100%;
+    border: none;
+    border-radius: 0;
+  }
+
+  .detail-back-mobile {
+    display: inline-flex;
+  }
+
+  .detail-crumb-text,
+  .detail-close-desktop {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .resume-page {
+    padding: 28px 16px 56px;
+  }
+
+  .resume-doc {
+    font-size: 14.5px;
+    line-height: 1.68;
+  }
+
+  .resume-header {
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+  }
+
+  .resume-name-zh {
+    font-size: 27px;
+    margin-right: 8px;
+  }
+
+  .resume-name-en {
+    font-size: 19px;
+  }
+
+  .resume-tagline {
+    font-size: 15px;
+    margin: 10px 0 12px;
+  }
+
+  .resume-contacts {
+    gap: 6px 14px;
+    font-size: 12.5px;
+  }
+
+  .resume-contacts li:not(:last-child)::after {
+    display: none;
+  }
+
+  .resume-section {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+  }
+
+  .resume-section-title {
+    font-size: 13.5px;
+    color: var(--r-ink-muted);
+    letter-spacing: 0.06em;
+  }
+
+  .resume-entry-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .resume-meta-list li,
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .resume-honor-item {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .resume-project + .resume-project {
+    margin-top: 24px;
+    padding-top: 22px;
+  }
+
+  .resume-submodule {
+    padding-left: 11px;
+  }
+
+  .submodule-bullets {
+    padding-left: 16px;
+    font-size: 14px;
+  }
+
+  .detail-topbar {
+    padding: 10px 14px;
+  }
+
+  .detail-body {
+    padding: 18px 16px 40px;
+  }
+
+  .detail-title {
+    font-size: 18.5px;
+  }
+
+  .detail-table td:last-child {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 420px) {
+  .resume-page {
+    padding: 22px 14px 48px;
+  }
+
+  .resume-tool-btn {
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+}
+
+/* Print / Export to PDF */
+@media print {
+  .resume-actions,
+  .detail-trigger,
+  .detail-pane,
+  .lightbox,
+  .resume-toast,
+  .ctx-menu {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #141413 !important;
+  }
+
+  .resume-page {
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #141413 !important;
+  }
+
+  body.has-detail .resume-workspace,
+  .resume-workspace {
+    display: block !important;
+    max-width: 100% !important;
+  }
+
+  .resume-doc {
+    --r-bg: #ffffff;
+    --r-ink: #141413;
+    --r-ink-body: #2c2b28;
+    --r-ink-muted: #555555;
+    --r-border: #dddddd;
+    --r-border-strong: #141413;
+    max-width: 100%;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+
+  .resume-header {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom-color: #141413;
+  }
+
+  .resume-section {
+    grid-template-columns: 96px minmax(0, 1fr) !important;
+    gap: 16px !important;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+  }
+
+  .resume-submodule {
+    page-break-inside: avoid;
+    border-left-color: #dddddd !important;
+  }
+}</style></head><body><main class="resume-page"><div class="resume-workspace"><article class="resume-doc"><header class="resume-header"><div class="resume-title-row"><h1 class="resume-name"><span class="resume-name-zh">叶宇燊</span><span class="resume-name-en">Yushen Ye</span></h1><div class="resume-actions"><button class="resume-tool-btn" id="themeToggle" type="button" aria-label="切换亮暗模式"><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><span id="themeLabel">深色</span></button></div></div><p class="resume-tagline"><img class="school-badge" src="/resume/assets/scut-emblem.webp" alt="华南理工大学校徽"><span>华南理工大学 · 信息工程（本科）</span></p><ul class="resume-contacts"><li><a class="contact-link" href="mailto:Yushen0718@outlook.com"><svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg><span>Yushen0718@outlook.com</span></a></li><li><button class="contact-link contact-copy" type="button" data-copy="13500177522" title="点击复制电话 / 微信号"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-7.062-6.122zm-2.345 3.153c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"></path></svg><span>+86 135-0017-7522</span></button></li><li><span>广东 · 广州</span></li><li><a class="contact-link" href="https://github.com/shen-18" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path></svg><span>GitHub</span></a></li></ul></header><section class="resume-section"><h2 class="resume-section-title">教育背景</h2><div class="resume-section-body"><div class="resume-entry-head"><div class="resume-entry-main"><strong class="resume-org"><img class="school-badge" src="/resume/assets/scut-emblem.webp" alt="华南理工大学校徽"><span>华南理工大学（South China University of Technology）</span></strong><span class="resume-role">电子与信息学院 · 信息工程（本科）</span></div><span class="resume-period">2024.09 – 2028.06</span></div><ul class="resume-meta-list"><li><span class="meta-key">核心课程</span><span class="meta-val">数字电子技术、模拟电子技术、电路、信号与系统、微机系统与接口、通信电子线路、数据结构、C++/Python 程序设计</span></li><li><span class="meta-key">校园活动</span><span class="meta-val">24 级信息工程 5 班班长；院学生会素拓部干事；院青年马克思主义者培训班优秀学员</span></li></ul></div></section><section class="resume-section"><h2 class="resume-section-title">荣誉奖项</h2><div class="resume-section-body"><ul class="resume-honors"><li class="resume-honor-item"><span class="honor-date">2026</span><div class="honor-content"><span class="honor-title-row"><img class="honor-badge" src="/resume/assets/sae-china.png" alt="CHINA SAE"><strong class="honor-title">中国大学生无人驾驶方程式大赛（FSAC）</strong><button class="detail-trigger" type="button" data-open-detail="fsac-awards" title="点击查看获奖证书"><span>赛事证书</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></span><span class="honor-detail">全国一等奖 / 全国亚军（总成绩第 2 名；高速循迹第 2 名、八字绕环第 3 名）</span></div></li><li class="resume-honor-item"><span class="honor-date">2026</span><div class="honor-content"><span class="honor-title-row"><img class="honor-badge" src="/resume/assets/matlab-emblem.png" alt="MathWorks"><strong class="honor-title">FSAE–MathWorks MATLAB 仿真大赛</strong></span><span class="honor-detail">全国前五（基于 Simscape–ROS 2–UE5 联合仿真平台）</span></div></li><li class="resume-honor-item"><span class="honor-date">2025</span><div class="honor-content"><span class="honor-title-row"><img class="honor-badge" src="/resume/assets/nuedc-emblem.png" alt="全国大学生电子设计竞赛"><strong class="honor-title">全国大学生电子设计竞赛（E 题：简易自行瞄准装置）</strong><button class="detail-trigger" type="button" data-open-detail="nuedc-award" title="点击查看获奖证书"><span>获奖证书</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></span><span class="honor-detail">省级三等奖</span></div></li></ul></div></section><section class="resume-section"><h2 class="resume-section-title">项目经历</h2><div class="resume-section-body"><div class="resume-project"><div class="resume-entry-head"><div class="resume-entry-main"><h3 class="resume-proj-title"><img class="project-badge" src="/resume/assets/sae-china.png" alt="CHINA SAE"><span>华南理工大学方程式赛车队（FSAC 电动 / 无人驾驶方程式大赛）</span></h3><span class="resume-role">整车控制系统负责人 / 无人主控 / 无人安全员</span></div><span class="resume-period">2025.07 – 2026.11</span></div><p class="resume-proj-summary">统筹电动/无人方程式赛车整车控制架构、底层电控开发、线控底盘及联合仿真联调工作，助力车队获 2026 FSAC 全国一等奖 / 全国亚军及 FSAE–MathWorks 仿真赛全国前五。</p><div class="resume-submodules"><div class="resume-submodule" data-slug="vcu-can"><div class="submodule-head"><h4 class="submodule-title">整车 VCU 低压控制与多通道 CAN 通信架构</h4><button class="detail-trigger" type="button" data-open-detail="vcu-can" title="点击查看技术细节"><span>细节与图表</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div><ul class="submodule-bullets"><li>基于华海 RapidECU-U34（NXP S32K344）与 Simulink/Stateflow 搭建 100 Hz 离散整车低压主控架构，负责上下电与无人驾驶五态状态机（AS Off / Ready / Driving / Finished / Emergency）、踏板与传感器信号采集处理及故障安全监控，通过 ECUCoder 代码生成与 MeCa 完成实车在线标定。</li><li>规划并调试整车 6 路 500 kbps CAN 通信网络，打通电机控制器（CAN0）、BMS（CAN1）、仪表与记录仪（CAN2）、调试标定（CAN3）、无人系统工控机与惯导（CAN4）及线控底盘（CAN5）间的报文协议；采用双端屏蔽接地并通过 CANTest 完成实车总线排查与负载率验证。</li><li>面向实车调试效率痛点，基于 Tauri + Rust + TypeScript 独立开发跨平台本地遥测数据分析软件（SCUTRacingTelemetry），解析 AiM MXS 1.2 导出的 .xrk 日志，支持多通道时序对比、GPS 轨迹联动与自定义数学通道。</li></ul></div><div class="resume-submodule" data-slug="drive-by-wire"><div class="submodule-head"><h4 class="submodule-title">线控底盘硬件开发、特性建模与执行器延时辨识</h4><button class="detail-trigger" type="button" data-open-detail="drive-by-wire" title="点击查看技术细节"><span>细节与图表</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div><ul class="submodule-bullets"><li>线控制动与安全冗余：基于立创 EDA 完成线控制动控制板设计绘制与焊接（STM32F103C8T6 + 12 位 I2C DAC MCP4725 + 12 位 I2C ADC ADS1015），以 mV 级电压闭环控制感载比例阀；参与 EBS 硬件逻辑电路（UCC2946 看门狗、光耦隔离与自锁电路）及 RES 急停集成，构建行车制动与 EBS 双向冗余，并设计 24V 高边开关接口板驱动 ASSI 状态指示灯。</li><li>线控转向执行：采用 24V 200W 伺服电机配 1:25 行星减速机方案，在 VCU 端通过 CANOpen-DS402 协议以位置模式实现无人指令下的高精度前轮转向。</li><li>执行器滞后系统辨识：基于实车高频日志对制动与转向执行器的动态延时及减速度特性进行统计建模，为上层轨迹跟踪控制器的预瞄补偿提供实测边界。</li></ul></div><div class="resume-submodule" data-slug="simscape-ros2"><div class="submodule-head"><h4 class="submodule-title">Simscape–ROS 2–UE5 联合仿真通信链路与虚拟场景构建</h4><button class="detail-trigger" type="button" data-open-detail="simscape-ros2" title="点击查看技术细节"><span>细节与图表</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div><ul class="submodule-bullets"><li>针对以往 CarSim 验证底盘与 CARLA 验证无人算法相互割裂的问题，参与构建基于 Simscape Multibody、Unreal Engine 与 ROS 2 Humble 的统一闭环仿真平台。</li><li>负责 Simscape 整车动力学模型与 ROS 2 无人上层算法栈之间的双向 DDS 通信链路搭建：经 ros2lib 实现 120° 激光雷达点云（/rslidar_points）、130° 双目 BGR8 图像（/mv_cam1, /mv_cam2）、带噪声虚拟惯导及 TF2 坐标树发布，并订阅回传上层转向与速度控制指令驱动底盘闭环。</li><li>负责基于 Unreal Engine 复刻符合 FSAC 赛规的直线加速（75 m）、八字绕环（内径 15.25 m）与高速循迹三维赛道及 AF26 实车 3D 模型场景，同步车身 6-DOF 姿态变化；配合团队跑通 SIL 与双机工控机桥接 PIL 在环联调。</li></ul></div><div class="resume-submodule" data-slug="tvc-motor"><div class="submodule-head"><h4 class="submodule-title">双后轮电机控制与扭矩矢量（TV）算法（协同开发）</h4><button class="detail-trigger" type="button" data-open-detail="tvc-motor" title="点击查看技术细节"><span>算法与仿真</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div><ul class="submodule-bullets"><li>协同完成双后轮 AMK 轮边电机控制实车部署，实现有人驾驶非对称踏板映射、横摆角速度闭环差速（DYC）与驱动防滑（ASR），以及无人驾驶分赛项阿克曼电子差速控制。</li><li>参与新一代双向扭矩矢量（TV）算法设计：通过纵向动力学前馈与车速 PI 反馈解算目标总转矩，在转矩层统一融合驱动与制动能量回收进行直接横摆力矩分配，并设计双向滑移率防滑控制抑制加速打滑与制动抱死。</li></ul></div></div></div><div class="resume-project"><div class="resume-entry-head"><div class="resume-entry-main"><h3 class="resume-proj-title"><img class="project-badge" src="/resume/assets/nuedc-emblem.png" alt="全国大学生电子设计竞赛"><span>全国大学生电子设计竞赛（嵌入式控制项目）</span></h3><span class="resume-role">主要参与者 / 控制</span></div><span class="resume-period">2025.03 – 2025.07</span></div><div class="resume-submodules"><div class="resume-submodule" data-slug="nuedc-aiming"><div class="submodule-head"><h4 class="submodule-title">简易自行瞄准装置（2025 年 E 题 · 省级三等奖）</h4><button class="detail-trigger" type="button" data-open-detail="nuedc-aiming" title="点击查看技术细节"><span>详情与证书</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div><ul class="submodule-bullets"><li>基于 TI MSPM0 单片机搭建自动循迹小车与瞄准控制模块，完成多路灰度循迹、PID 闭环调参与视觉协同追踪。</li></ul></div><div class="resume-submodule" data-slug="nuedc-cannon"><div class="submodule-head"><h4 class="submodule-title">模拟电磁曲射炮（2019 年 H 题 · 校级二等奖）</h4><button class="detail-trigger" type="button" data-open-detail="nuedc-cannon" title="点击查看技术细节"><span>详情与证书</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></div><ul class="submodule-bullets"><li>基于 STM32 与 0.96 寸 OLED 完成人机交互软硬件设计，实现高精度双轴舵机云台定点/定距打靶控制。</li></ul></div></div></div></div></section><section class="resume-section"><h2 class="resume-section-title">专业技能</h2><div class="resume-section-body"><dl class="resume-skills"><div class="skill-row"><dt>控制与仿真</dt><dd>MATLAB / Simulink、Stateflow、Simscape Multibody、ROS 2（Humble / DDS / TF2）、Unreal Engine 场景搭建、PID / TV 扭矩矢量控制</dd></div><div class="skill-row"><dt>嵌入式与车规电控</dt><dd>RapidECU-U34（ECUCoder、MeCa、S32DS）、STM32（HAL 库 / CAN / I2C / 定时器）、TI MSPM0、CAN 2.0 &amp; CANOpen 总线调试（CANTest）、立创 EDA、Altium Designer、Multisim</dd></div><div class="skill-row"><dt>编程与语言</dt><dd>C / C++、Python、TypeScript / Rust、Git、Linux、AiM Race Studio 3；英语 CET-6（510 分）</dd></div></dl></div></section></article><aside class="detail-pane" id="detailPane" aria-label="项目技术详情"><div class="detail-topbar"><div class="detail-crumb"><button class="detail-back-mobile" id="detailBackMobile" type="button">← 返回简历</button><span class="detail-crumb-text" id="detailCrumb">/resume/</span></div><div class="detail-nav-btns"><button class="detail-icon-btn" id="detailPrev" type="button" title="上一个模块">← 上一项</button><button class="detail-icon-btn" id="detailNext" type="button" title="下一个模块">下一项 →</button><button class="detail-icon-btn detail-close-desktop" id="detailClose" type="button" title="关闭详情 (Esc)">✕</button></div></div><div class="detail-body" id="detailBody"></div></aside></div></main><div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览"><img id="lightboxImg" src="" alt=""><div class="lightbox-cap" id="lightboxCap"></div></div><div class="resume-toast" id="resumeToast" role="status" aria-live="polite"></div><div class="ctx-menu" id="ctxMenu" role="menu" aria-label="页面快捷操作"><button class="ctx-item" id="ctxCopySel" type="button" data-ctx="copy-sel" style="display:none;"><span class="ctx-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>复制选中内容</span></span><span class="ctx-hint">Ctrl+C</span></button><div class="ctx-sep" id="ctxSelSep" style="display:none;"></div><button class="ctx-item" type="button" data-ctx="refresh"><span class="ctx-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg><span>刷新页面</span></span><span class="ctx-hint">F5</span></button><button class="ctx-item" type="button" data-ctx="copy-url"><span class="ctx-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg><span>复制页面链接</span></span></button><div class="ctx-sep"></div><button class="ctx-item" type="button" data-ctx="toggle-theme"><span class="ctx-item-left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg><span id="ctxThemeText">切换为深色模式</span></span></button></div><script id="resumeDetailsData" type="application/json">{"fsac-awards":{"slug":"fsac-awards","project":"荣誉奖项","period":"2026","name":"2026 中国大学生无人驾驶方程式大赛（FSAC）· 获奖证书","subtitle":"A04 华南理工大学 · 全国一等奖 / 全国亚军 / 高速循迹第 2 名 / 8 字绕环第 3 名 / 系统设计案例","story":"2026 赛季中国大学生无人驾驶方程式大赛（Formula Student Autonomous China）A04 华南理工大学车队官方获奖证书。","highlights_title":"","highlights":[],"table_title":"","table":[],"figures_title":"获奖证书","figures_grid":true,"figures":[{"src":"/resume/assets/cert-fsac-runnerup.png","caption":"2026 FSAC 亚军"},{"src":"/resume/assets/cert-fsac-first.png","caption":"2026 FSAC 全国一等奖"},{"src":"/resume/assets/cert-fsac-trackdrive.png","caption":"2026 FSAC 高速循迹第二名"},{"src":"/resume/assets/cert-fsac-skidpad.png","caption":"2026 FSAC 8 字绕环第三名"},{"src":"/resume/assets/cert-fsac-design.png","caption":"2026 FSAC 系统设计案例"}],"code":null},"nuedc-award":{"slug":"nuedc-award","project":"荣誉奖项","period":"2025","name":"2025 全国大学生电子设计竞赛（E 题）· 获奖证书","subtitle":"简易自行瞄准装置 · 广东赛区省级三等奖","story":"2025 年全国大学生电子设计竞赛（E 题：简易自行瞄准装置）广东赛区官方获奖证书。","highlights_title":"","highlights":[],"table_title":"","table":[],"figures_title":"获奖证书","figures_grid":false,"figures":[{"src":"/resume/assets/cert-nuedc.png","caption":"2025 全国大学生电子设计竞赛广东赛区三等奖获奖证书"}],"code":null},"vcu-can":{"slug":"vcu-can","project":"华南理工大学方程式赛车队（FSAC 电动 / 无人驾驶方程式大赛）","period":"2025.07 – 2026.11","name":"整车 VCU 低压控制与多通道 CAN 通信架构","subtitle":"RapidECU-U34 (S32K344) · 6 路 CAN 架构 · SCUTRacingTelemetry (Tauri / Rust / TypeScript)","story":"负责 26 赛季整车低压控制软件架构向 RapidECU-U34（NXP S32K344）的平台迁移与底层电控开发，构建 100 Hz 离散调度、双层安全状态机及 6 路 500 kbps CAN 通信网络；同时针对赛后遥测解析效率问题，基于 Tauri + Rust + TypeScript 独立开发本地桌面端分析软件 SCUTRacingTelemetry。","highlights_title":"","highlights":["状态机与安全联锁：覆盖手动（LV / HV / R2D）与无人五态状态机（AS Off / Ready / Driving / Finished / Emergency），集成踏板/油压断线检测及 RES、EBS 硬件联锁。","多源状态估计与总线验证：部署抗野值三状态 IMU 卡尔曼滤波与协方差重置车速融合估计；采用高压/信号双端屏蔽接地并完成 6 路总线负载率实测验证（最高通道 30.19%），实现全赛季零 EMI 通信故障。","自研遥测工具链：基于 Tauri + Rust + TypeScript 独立开发 SCUTRacingTelemetry，后端以 Rust 高效解析 AiM .xrk 二进制日志并管理车队 178+ 场实车跑动数据，前端支持多通道时序对比、自定义数学通道与 GPS 轨迹联动。"],"table_title":"","table":[],"figures_title":"","figures_grid":false,"figures":[{"src":"/resume/assets/vcu-model.png","caption":"RapidECU-U34 整车控制顶层 Simulink 架构（含状态机、I/O 诊断、CAN 通信与电机调度）"},{"src":"/resume/assets/telemetry-ui.png","caption":"独立开发的 SCUTRacingTelemetry 遥测分析界面（支持 .xrk 多通道波形对比与 GPS 轨迹联动）"},{"src":"/resume/assets/telemetry-db.png","caption":"SCUTRacingTelemetry 数据资料库视图（管理车队 178+ 场实车跑动记录）"}],"code":null},"drive-by-wire":{"slug":"drive-by-wire","project":"华南理工大学方程式赛车队（FSAC 电动 / 无人驾驶方程式大赛）","period":"2025.07 – 2026.11","name":"线控底盘硬件开发、特性建模与执行器延时辨识","subtitle":"STM32F103 + MCP4725/ADS1015 · CANOpen-DS402 · 104.0 ms / ~55 ms 实测辨识","story":"独立完成线控制动控制板的原理图设计、PCB 绘制、手工焊接及 STM32 固件开发，并与 EBS 紧急制动系统构建双向硬件安全互锁；同时基于高频实车日志完成制动与转向执行器滞后特性辨识，为上层轨迹跟踪控制提供实测物理边界。","highlights_title":"","highlights":["线控制动硬件与冗余：采用 STM32F103C8T6 + MCP4725（12 位 DAC）+ ADS1015（12 位 ADC）闭环驱动感载比例阀；任意一侧系统或通信异常即拉低故障引脚并由另一侧执行满压制动冗余。","制动执行器延时辨识：基于 22 份 100 Hz 实车日志（205 次有效制动样本），通过滞后残差扫描标定中位延时为 104.0 ms（95% CI [101.8, 105.8] ms），拟合减速度幂律曲线并测得最大减速度 1.15 g。","转向执行器滞后拆解：基于 119 份实车样本识别 CANOpen-DS402 伺服转向在直线（43.5 ms）、八字（55.6 ms）、循迹（59.7 ms）工况下的滞后特性，将其拆解为电子通信段（8.5~9.5 ms）与机械响应段（34.0~50.0 ms）。"],"table_title":"","table":[],"figures_title":"","figures_grid":false,"figures":[{"src":"/resume/assets/brake-pcb.png","caption":"自主设计的线控制动控制板 PCB（STM32F103C8T6 + MCP4725 + ADS1015）"},{"src":"/resume/assets/brake-lag.png","caption":"线控制动执行器延时系统辨识结果（205 次有效制动样本，中位延时 104.0 ms）"},{"src":"/resume/assets/steer-lag.png","caption":"线控转向执行器三赛项延时汇总及电子/机械滞后拆解（119 份样本）"}],"code":null},"simscape-ros2":{"slug":"simscape-ros2","project":"华南理工大学方程式赛车队（FSAC 电动 / 无人驾驶方程式大赛）","period":"2025.07 – 2026.11","name":"Simscape–ROS 2–UE5 联合仿真通信链路与虚拟场景构建","subtitle":"Simscape Multibody · ROS 2 Humble · Unreal Engine · SIL/PIL 在环联调","story":"针对以往 CarSim 与 CARLA 仿真体系割裂、底层 TV 控制无法与上层无人算法联合闭环的问题，主导构建基于 Simscape Multibody、ROS 2 Humble 与 Unreal Engine 的统一高保真仿真平台，实现实验室双机工控机桥接 PIL 处理器在环联调。","highlights_title":"","highlights":["物理与场景一致性构建：导入 AF26 实车 3D 模型与标准赛规赛道，将 Simscape 多体悬架解算的车身 6 自由度姿态实时驱动至 UE5 视景，真实还原加减速俯仰与侧倾对双目相机和激光雷达视角的影响。","标准化 ROS 2 闭环接口：基于 ros2lib 与 /clock 软同步发布 10 Hz 点云、双目 BGR8 图像、带噪虚拟惯导及 TF2 坐标树，仿真端与实车 ROS 2 算法容器实现参数零修改复用。","Sim-to-Real 精度对标：八字绕环仿真 5.91 s 对比实车 6.2~6.3 s（相对误差 5.4%），75 m 直线加速端到端延迟低于 30 ms、航向角波动控制在 ±0.05 rad 内，高速循迹单圈较传统中线跟踪缩短 8%。"],"table_title":"","table":[],"figures_title":"","figures_grid":false,"figures":[{"src":"/resume/assets/ue5-car.png","caption":"导入 UE5 虚拟赛道的 AF26 实车 3D 模型，与 Simscape 多体动力学姿态实时同步"},{"src":"/resume/assets/pil-lab.png","caption":"双机工控机桥接 PIL 处理器在环联调现场（左：实车工控机运行 ROS 2；右：主机运行 Simulink + UE5）"},{"src":"/resume/assets/foxglove-sim.jpg","caption":"联调过程中通过 Foxglove 实时核验虚拟点云、路径规划与整控反馈状态"}],"code":null},"tvc-motor":{"slug":"tvc-motor","project":"华南理工大学方程式赛车队（FSAC 电动 / 无人驾驶方程式大赛）","period":"2025.07 – 2026.11","name":"双后轮电机控制与扭矩矢量（TV）算法（协同开发）","subtitle":"双 AMK 轮边电机 · 实车部署与双向扭矩矢量（TV）算法设计","story":"围绕双后轮独立驱动架构，协同完成有人与无人驾驶电机控制算法的实车部署，并参与融合动能回收的新一代双向扭矩矢量（TV）与双向防滑算法设计及闭环仿真验证。","highlights_title":"算法设计要点","highlights":["有人 / 无人实车控制：有人端设计非对称油门步进滤波、下凸指数踏板映射与横摆角速度闭环 DYC/ASR；无人端结合赛项需求设计斜率限幅与阿克曼电子差速速度控制。","双向转矩耦合 TVC：采用纵向动力学前馈叠加车速 PI 反馈求解期望总转矩，在转矩层将驱动加速与制动能量回收统一分配至左右后轮，兼顾直线稳定制动与弯道横摆响应。","双向滑移率防滑：针对驱动滑转与制动滑移设计双向闭环转矩修正逻辑，通过调节轮端目标转矩维持轮胎附着极限内的纵向稳定性。"],"table_title":"","table":[],"figures_title":"仿真验证与实车视角","figures_grid":false,"figures":[{"src":"/resume/assets/tvc-yaw.png","caption":"正弦加速扫掠工况下有/无 TVC 控制的横摆角速度响应仿真对比"},{"src":"/resume/assets/asr-slip.png","caption":"双向防滑算法介入前后左右后轮滑移率抑制效果对比"},{"src":"/resume/assets/real-car-cam.png","caption":"实车跑动 Foxglove 视角回放（底盘电机控制与上层感知规划协同运行）"}],"code":null},"nuedc-aiming":{"slug":"nuedc-aiming","project":"全国大学生电子设计竞赛（嵌入式控制项目）","period":"2025.03 – 2025.07","name":"简易自行瞄准装置（2025 年 E 题 · 省级三等奖）","subtitle":"TI MSPM0 · 多路灰度循迹 · PID 闭环 · 视觉协同 · 2025 省级三等奖","story":"针对 2025 年全国大学生电子设计竞赛 E 题（简易自行瞄准装置），基于 TI MSPM0 单片机完成自动循迹小车与瞄准控制模块开发，实现多路灰度循迹、PID 闭环调参与视觉协同追踪，获广东赛区省级三等奖。","highlights_title":"","highlights":["循迹与闭环控制：基于 TI MSPM0 采集多路灰度传感器信号并完成 PID 闭环调参，保障小车按规定轨迹稳定行进与动态纠偏。","视觉协同追踪：协同上层视觉识别输出完成目标偏移量闭环追踪与瞄准执行控制。"],"table_title":"","table":[],"figures_title":"获奖证书","figures_grid":false,"figures":[{"src":"/resume/assets/cert-nuedc.png","caption":"2025 全国大学生电子设计竞赛广东赛区三等奖获奖证书"}],"code":null},"nuedc-cannon":{"slug":"nuedc-cannon","project":"全国大学生电子设计竞赛（嵌入式控制项目）","period":"2025.03 – 2025.07","name":"模拟电磁曲射炮（2019 年 H 题 · 校级二等奖）","subtitle":"STM32 · 0.96 寸 OLED 交互 · 双轴舵机云台 · 2025 校级二等奖","story":"围绕 2025 年华南理工大学“星坤杯”暨全国大学生电子设计竞赛校内赛（2019 H 题：模拟电磁曲射炮），基于 STM32 与 0.96 寸 OLED 完成人机交互软硬件设计及双轴舵机云台定点/定距打靶控制，获校级二等奖。","highlights_title":"","highlights":["人机交互软硬件设计：基于 STM32 与 0.96 寸 OLED 构建本地交互界面，支持定点/定距参数设置与状态显示。","双轴云台控制：实现高精度双轴舵机云台角度定位与电磁曲射打靶控制。"],"table_title":"","table":[],"figures_title":"获奖证书","figures_grid":false,"figures":[{"src":"/resume/assets/cert-scut-nuedc.jpg","caption":"2025 华南理工大学“星坤杯”暨电赛校内赛二等奖证书"}],"code":null}}</script><script>(function () {
+  // 1. Light/Dark Mode Toggle
+  var btn = document.getElementById('themeToggle');
+  var label = document.getElementById('themeLabel');
+  var ctxThemeText = document.getElementById('ctxThemeText');
+  function syncLabel(theme) {
+    if (label) label.textContent = theme === 'dark' ? '浅色' : '深色';
+    if (ctxThemeText) ctxThemeText.textContent = theme === 'dark' ? '切换为浅色模式' : '切换为深色模式';
+  }
+  function toggleTheme() {
+    var current = document.documentElement.getAttribute('data-theme') || 'light';
+    var next = current === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    syncLabel(next);
+    try { localStorage.setItem('resumeTheme', next); } catch (e) {}
+  }
+  syncLabel(document.documentElement.getAttribute('data-theme') || 'light');
+  if (btn) {
+    btn.addEventListener('click', toggleTheme);
+  }
+
+  // 1b. Copy with Subtle Toast
+  var toastEl = document.getElementById('resumeToast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2200);
+  }
+  function copyText(text, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        showToast(msg || '已复制：' + text);
+      }).catch(function () {
+        fallbackCopy(text, msg);
+      });
+    } else {
+      fallbackCopy(text, msg);
+    }
+  }
+  function fallbackCopy(text, msg) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(msg || '已复制：' + text);
+    } catch (e) {}
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('[data-copy]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var val = el.getAttribute('data-copy');
+      copyText(val, '已复制电话 / 微信号：' + val);
+    });
+  });
+
+  // 2. Detail Split-Pane / Mobile Sub-Page Navigation
+  var dataEl = document.getElementById('resumeDetailsData');
+  var details = {};
+  try { details = JSON.parse(dataEl ? dataEl.textContent : '{}'); } catch (e) {}
+  var slugs = Object.keys(details);
+  var currentSlug = null;
+
+  var pane = document.getElementById('detailPane');
+  var bodyEl = document.getElementById('detailBody');
+  var crumbEl = document.getElementById('detailCrumb');
+  var prevBtn = document.getElementById('detailPrev');
+  var nextBtn = document.getElementById('detailNext');
+  var closeBtn = document.getElementById('detailClose');
+  var backMobileBtn = document.getElementById('detailBackMobile');
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderDetail(slug) {
+    var item = details[slug];
+    if (!item) return;
+    currentSlug = slug;
+
+    document.body.classList.add('has-detail');
+    document.querySelectorAll('.resume-submodule').forEach(function (el) {
+      el.classList.toggle('is-active', el.getAttribute('data-slug') === slug);
+    });
+    document.querySelectorAll('[data-open-detail]').forEach(function (el) {
+      el.classList.toggle('is-active', el.getAttribute('data-open-detail') === slug);
+    });
+
+    if (crumbEl) crumbEl.textContent = '/resume/' + slug + '/';
+    var idx = slugs.indexOf(slug);
+    if (prevBtn) prevBtn.disabled = idx <= 0;
+    if (nextBtn) nextBtn.disabled = idx < 0 || idx >= slugs.length - 1;
+
+    var html = '';
+    html += '<h2 class="detail-title">' + escapeHtml(item.name) + '</h2>';
+    if (item.subtitle) {
+      html += '<p class="detail-subtitle">' + escapeHtml(item.subtitle) + '</p>';
+    }
+    if (item.story) {
+      html += '<p class="detail-story">' + escapeHtml(item.story) + '</p>';
+    }
+
+    if (item.highlights && item.highlights.length) {
+      html += '<div class="detail-block">';
+      html += '<h3 class="detail-block-title">' + escapeHtml(item.highlights_title || '核心工作与技术要点') + '</h3>';
+      html += '<ul class="detail-highlights">';
+      item.highlights.forEach(function (h) {
+        html += '<li>' + escapeHtml(h) + '</li>';
+      });
+      html += '</ul></div>';
+    }
+
+    if (item.figures && item.figures.length) {
+      html += '<div class="detail-block">';
+      html += '<h3 class="detail-block-title">' + escapeHtml(item.figures_title || '工程实现与实测视图') + '</h3>';
+      html += '<div class="detail-figures' + (item.figures_grid ? ' is-grid' : '') + '">';
+      item.figures.forEach(function (fig) {
+        html += '<figure class="detail-figure">';
+        html += '<img src="' + escapeHtml(fig.src) + '" alt="' + escapeHtml(fig.caption || '') + '" loading="lazy" data-zoom-src="' + escapeHtml(fig.src) + '" data-zoom-cap="' + escapeHtml(fig.caption || '') + '">';
+        html += '<figcaption><span>' + escapeHtml(fig.caption || '') + '</span><span class="zoom-hint">点击放大</span></figcaption>';
+        html += '</figure>';
+      });
+      html += '</div></div>';
+    }
+
+    if (item.code && item.code.content) {
+      html += '<div class="detail-block">';
+      html += '<h3 class="detail-block-title">核心代码片段</h3>';
+      html += '<div class="detail-code-wrap">';
+      html += '<div class="detail-code-head"><span class="detail-code-title">' + escapeHtml(item.code.title || '') + '</span><span>' + escapeHtml(item.code.lang || '') + '</span></div>';
+      html += '<pre class="detail-code-pre"><code>' + escapeHtml(item.code.content.replace(/\s+$/, '')) + '</code></pre>';
+      html += '</div></div>';
+    }
+
+    bodyEl.innerHTML = html;
+    if (pane) pane.scrollTop = 0;
+  }
+
+  function openDetail(slug, pushHash) {
+    if (!details[slug]) return;
+    renderDetail(slug);
+    if (pushHash !== false && location.hash !== '#' + slug) {
+      history.pushState({ slug: slug }, '', '#' + slug);
+    }
+  }
+
+  function closeDetail(updateHash) {
+    currentSlug = null;
+    document.body.classList.remove('has-detail');
+    document.querySelectorAll('.resume-submodule').forEach(function (el) {
+      el.classList.remove('is-active');
+    });
+    document.querySelectorAll('[data-open-detail]').forEach(function (el) {
+      el.classList.remove('is-active');
+    });
+    if (updateHash !== false && location.hash) {
+      history.pushState(null, '', location.pathname + location.search);
+    }
+  }
+
+  document.querySelectorAll('[data-open-detail]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var slug = el.getAttribute('data-open-detail');
+      if (currentSlug === slug && window.innerWidth >= 1024) {
+        closeDetail(true);
+      } else {
+        openDetail(slug, true);
+      }
+    });
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function () {
+      var idx = slugs.indexOf(currentSlug);
+      if (idx > 0) openDetail(slugs[idx - 1], true);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function () {
+      var idx = slugs.indexOf(currentSlug);
+      if (idx >= 0 && idx < slugs.length - 1) openDetail(slugs[idx + 1], true);
+    });
+  }
+
+  if (closeBtn) closeBtn.addEventListener('click', function () { closeDetail(true); });
+  if (backMobileBtn) {
+    backMobileBtn.addEventListener('click', function () {
+      if (history.state && history.state.slug) {
+        history.back();
+      } else {
+        closeDetail(true);
+      }
+    });
+  }
+
+  window.addEventListener('popstate', function () {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h && details[h]) {
+      openDetail(h, false);
+    } else {
+      closeDetail(false);
+    }
+  });
+
+  // Deep-link support (e.g. /resume/#drive-by-wire)
+  var initialHash = (location.hash || '').replace(/^#/, '');
+  if (initialHash && details[initialHash]) {
+    renderDetail(initialHash);
+  }
+
+  // 3. Image Lightbox
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lightboxImg');
+  var lbCap = document.getElementById('lightboxCap');
+
+  document.addEventListener('click', function (e) {
+    var img = e.target && e.target.closest ? e.target.closest('[data-zoom-src]') : null;
+    if (img && lb && lbImg) {
+      lbImg.src = img.getAttribute('data-zoom-src');
+      lbImg.alt = img.getAttribute('data-zoom-cap') || '';
+      if (lbCap) lbCap.textContent = img.getAttribute('data-zoom-cap') || '';
+      lb.classList.add('open');
+    }
+  });
+
+  if (lb) {
+    lb.addEventListener('click', function () {
+      lb.classList.remove('open');
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (ctxMenu && ctxMenu.classList.contains('open')) {
+        closeCtx();
+      } else if (lb && lb.classList.contains('open')) {
+        lb.classList.remove('open');
+      } else if (currentSlug) {
+        closeDetail(true);
+      }
+    }
+  });
+
+  // 4. Custom Editorial Context Menu
+  var ctxMenu = document.getElementById('ctxMenu');
+  var ctxCopySel = document.getElementById('ctxCopySel');
+  var ctxSelSep = document.getElementById('ctxSelSep');
+  var savedSelection = '';
+
+  function closeCtx() {
+    if (ctxMenu) ctxMenu.classList.remove('open');
+  }
+
+  document.addEventListener('contextmenu', function (e) {
+    if (e.shiftKey || !ctxMenu) return;
+    e.preventDefault();
+    savedSelection = (window.getSelection ? window.getSelection().toString() : '').trim();
+    var hasSel = savedSelection.length > 0;
+    if (ctxCopySel) ctxCopySel.style.display = hasSel ? 'flex' : 'none';
+    if (ctxSelSep) ctxSelSep.style.display = hasSel ? 'block' : 'none';
+
+    ctxMenu.classList.add('open');
+    var mw = ctxMenu.offsetWidth || 224;
+    var mh = ctxMenu.offsetHeight || 220;
+    var x = Math.min(e.clientX, window.innerWidth - mw - 12);
+    var y = Math.min(e.clientY, window.innerHeight - mh - 12);
+    ctxMenu.style.left = Math.max(8, x) + 'px';
+    ctxMenu.style.top = Math.max(8, y) + 'px';
+  });
+
+  if (ctxMenu) {
+    ctxMenu.addEventListener('click', function (e) {
+      var item = e.target && e.target.closest ? e.target.closest('[data-ctx]') : null;
+      if (!item) return;
+      var act = item.getAttribute('data-ctx');
+      closeCtx();
+      if (act === 'copy-sel' && savedSelection) {
+        copyText(savedSelection, '已复制选中内容');
+      } else if (act === 'refresh') {
+        window.location.reload();
+      } else if (act === 'copy-url') {
+        copyText(window.location.href, '已复制页面链接');
+      } else if (act === 'toggle-theme') {
+        toggleTheme();
+      }
+    });
+  }
+
+  document.addEventListener('click', function (e) {
+    if (ctxMenu && ctxMenu.classList.contains('open') && !ctxMenu.contains(e.target)) {
+      closeCtx();
+    }
+  });
+  window.addEventListener('scroll', closeCtx, true);
+  window.addEventListener('blur', closeCtx);
+})();</script></body></html>
